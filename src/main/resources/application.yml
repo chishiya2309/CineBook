@@ -1,0 +1,10 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cinebook-backend
+  profiles:
+    active: @spring.profiles.active@
+  config:
+    import: optional:file:.env[.properties]
