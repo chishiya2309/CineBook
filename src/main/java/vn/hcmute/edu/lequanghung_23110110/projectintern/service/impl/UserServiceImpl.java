@@ -6,11 +6,11 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.hcmute.edu.lequanghung_23110110.projectintern.common.RoleCode;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.common.UserProvider;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.common.UserStatus;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.controller.request.CustomerRegisterRequest;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.exception.InvalidDataException;
-import vn.hcmute.edu.lequanghung_23110110.projectintern.model.RolesEntity;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.model.UsersEntity;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.repository.RoleRepository;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.repository.UserRepository;
@@ -49,7 +49,7 @@ public class UserServiceImpl implements UserService {
         user.setEmail(req.getEmail());
         user.setPassword(passwordEncoder.encode(req.getPassword()));
         user.setProvider(String.valueOf(UserProvider.LOCAL));
-        user.setRole(roleRepository.findByCode("CUS"));
+        user.setRole(roleRepository.findByCode(RoleCode.CUSTOMER));
         user.setStatus(UserStatus.NONE);
         user.setEmailVerified(false);
 
