@@ -29,6 +29,11 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: update
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
   brevo:
     api-key: ${BREVO_API_KEY}
     from-email: lequanghung.work@gmail.com

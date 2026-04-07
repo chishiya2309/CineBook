@@ -44,8 +44,8 @@ public class UserController {
         log.info("Confirm email with secret code");
         try {
             userService.confirmEmail(secretCode);
-            response.sendRedirect("http://localhost:3000/email-confirmed");
-        }catch(Exception e) {
+            response.sendRedirect("http://localhost:5173/verification/success");
+        } catch (Exception e) {
             log.error("Email confirmation failed with secret code: {}", secretCode, e);
             throw new RuntimeException("Invalid or expired email confirmation code");
         }
