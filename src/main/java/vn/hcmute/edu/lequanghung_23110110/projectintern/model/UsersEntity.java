@@ -49,7 +49,4 @@ public class UsersEntity extends BaseEntity{
 
     @Column(name = "email_verified", nullable = false)
     private Boolean emailVerified;
-
-    @Column(name = "secret_code", length = 255)
-    private String secretCode;
 }
