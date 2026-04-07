@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
@@ -180,6 +181,35 @@ public class GlobalException {
         errorResponse.setStatus(FORBIDDEN.value());
         errorResponse.setError(FORBIDDEN.getReasonPhrase());
         errorResponse.setMessage(e.getMessage());
+
+        return errorResponse;
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "401", description = "Unauthorized",
+                    content = {@Content(mediaType = APPLICATION_JSON_VALUE,
+                            examples = @ExampleObject(
+                                    name = "401 Bad Credentials Response",
+                                    summary = "Handle exception when email/password is invalid",
+                                    value = """
+                                    {
+                                        "timestamp": "2023-10-19T06:07:35.321+00:00",
+                                        "status": 401,
+                                        "path": "/api/v1/...",
+                                        "error": "Unauthorized",
+                                        "message": "Sai email hoặc mật khẩu"
+                                    }
+                                    """
+                            ))})
+    })
+    public ErrorResponse handleBadCredentialsException(BadCredentialsException e, WebRequest req) {
+        ErrorResponse errorResponse = new ErrorResponse();
+        errorResponse.setTimestamp(new Date());
+        errorResponse.setPath(req.getDescription(false).replace("uri=", ""));
+        errorResponse.setStatus(UNAUTHORIZED.value());
+        errorResponse.setError(UNAUTHORIZED.getReasonPhrase());
+        errorResponse.setMessage("Sai email hoặc mật khẩu");
 
         return errorResponse;
     }

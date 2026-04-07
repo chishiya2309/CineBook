@@ -1,16 +1,19 @@
 package vn.hcmute.edu.lequanghung_23110110.projectintern.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.controller.request.CustomerRegisterRequest;
+import vn.hcmute.edu.lequanghung_23110110.projectintern.controller.request.SignInRequest;
+import vn.hcmute.edu.lequanghung_23110110.projectintern.controller.response.TokenResponse;
+import vn.hcmute.edu.lequanghung_23110110.projectintern.service.AuthenticationService;
 import vn.hcmute.edu.lequanghung_23110110.projectintern.service.UserService;
 
 import java.util.LinkedHashMap;
@@ -24,6 +27,7 @@ import java.util.Map;
 public class UserController {
 
     private final UserService userService;
+    private final AuthenticationService authenticationService;
 
     @Operation(summary = "Register new customer", description = "Đăng ký tài khoản mới cho khách hàng")
     @PostMapping("/register")

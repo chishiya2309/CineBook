@@ -53,3 +53,9 @@ openapi:
 
 cors:
   allowed-origins: http://localhost:5173,http://localhost:3000
+
+jwt:
+  expiryMinutes: 60
+  expiryDays: 14
+  accessKey: ${JWT_ACCESS_KEY}
+  refreshKey: ${JWT_REFRESH_KEY}
